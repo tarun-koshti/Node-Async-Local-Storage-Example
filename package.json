@@ -1,0 +1,34 @@
+{
+  "name": "async-local-storage-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Request context in Node.js with AsyncLocalStorage: the same Express API written with manual context passing and with ALS, plus the traps nobody warns you about.",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start:before": "tsx src/before/server.ts",
+    "start:after": "tsx src/after/server.ts",
+    "load:before": "tsx scripts/load.ts 3001",
+    "load:after": "tsx scripts/load.ts 3002",
+    "gotcha:emitter": "tsx src/gotchas/01-emitter-context-loss.ts",
+    "gotcha:queue": "tsx src/gotchas/02-background-queue.ts",
+    "gotcha:cache": "tsx src/gotchas/03-shared-promise-cache.ts",
+    "gotcha:enterwith": "tsx src/gotchas/04-enterwith-trap.ts",
+    "gotcha:nesting": "tsx src/gotchas/05-nesting-and-mutation.ts",
+    "gotcha:overhead": "tsx src/gotchas/06-overhead.ts",
+    "gotchas": "npm run gotcha:emitter && npm run gotcha:queue && npm run gotcha:cache && npm run gotcha:enterwith && npm run gotcha:nesting && npm run gotcha:overhead",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-http-context": "^2.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
